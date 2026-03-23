@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Card</title>
+
+<style>
+body{
+margin:0;
+background:linear-gradient(135deg,#ff9a9e,#fecfef);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+}
+
+.game-box{
+width:95vw;
+max-width:420px;
+height:92vh;
+background:#ff6a88;
+border-radius:25px;
+overflow:hidden;
+position:relative;
+}
+
+.lock-screen{
+position:absolute;width:100%;height:100%;
+background:#ff2e63;color:white;
+display:flex;flex-direction:column;
+justify-content:center;align-items:center;
+z-index:10;
+}
+
+.container{
+perspective:1200px;width:100%;height:100%;
+display:flex;justify-content:center;align-items:center;
+}
+
+.card{
+width:90%;height:90%;
+position:relative;
+transform-style:preserve-3d;
+transition:transform 1s;
+}
+
+#flip:checked ~ .container .card{
+transform:rotateY(180deg);
+}
+
+.side{
+position:absolute;width:100%;height:100%;
+backface-visibility:hidden;
+border-radius:20px;padding:15px;
+box-sizing:border-box;
+}
+
+.front{background:#fff0f5;text-align:center;}
+.back{background:#ff2e63;color:white;transform:rotateY(180deg);overflow-y:auto;}
+
+.flip-btn{
+position:absolute;bottom:15px;right:15px;
+padding:12px;border-radius:15px;
+background:#ff2e63;color:white;
+cursor:pointer;
+}
+
+.link-box{
+background:white;color:#ff2e63;
+padding:14px;margin:10px auto;
+border-radius:12px;text-align:center;
+text-decoration:none;display:block;font-weight:bold;width:95%;
+}
+
+.section{display:none;}
+#video:target,#wishes:target,#photos:target,#songs:target{
+display:block;
+}
+
+.photo-grid{
+display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+}
+.photo-grid img{
+width:100%;
+border-radius:10px;
+}
+
+/* SONG CARDS */
+.song-card{
+background:#181818;
+color:white;
+margin:12px auto;
+padding:10px;
+border-radius:12px;
+width:95%;
+}
+.song-card img{
+width:100%;
+border-radius:10px;
+margin-bottom:5px;
+}
+.song-title{
+font-size:14px;
+font-weight:bold;
+margin-bottom:5px;
+}
+audio{
+width:100%;
+}
+</style>
+
+<script>
+function unlock(){
+let pass=document.getElementById('pass').value;
+
+if(pass==='himu'){
+document.getElementById('lock').style.display='none';
+document.getElementById("bgMusic").play().catch(()=>{});
+}else{
+alert('Wrong password');
+}
+}
+
+window.onload = function(){
+
+const bgMusic = document.getElementById("bgMusic");
+const songs = document.querySelectorAll(".music");
+const video = document.getElementById("videoPlayer");
+const videoMusic = document.getElementById("videoMusic");
+
+// SONG CONTROL
+songs.forEach(song=>{
+song.addEventListener("play",()=>{
+bgMusic.pause();
+songs.forEach(s=>{if(s!==song){s.pause();}});
+});
+song.addEventListener("pause",()=>{
+bgMusic.play().catch(()=>{});
+});
+});
+
+// VIDEO CONTROL
+video.addEventListener("play",()=>{
+bgMusic.pause();
+videoMusic.play().catch(()=>{});
+});
+
+video.addEventListener("pause",()=>{
+videoMusic.pause();
+bgMusic.play().catch(()=>{});
+});
+
+};
+</script>
+
+</head>
+
+<body>
+
+<div class="game-box">
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+<source src="music1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- VIDEO EXTRA MUSIC -->
+<audio id="videoMusic">
+<source src="video-music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="lock" class="lock-screen">
+<h2>💖 Enter Code 💖</h2>
+<input type="password" id="pass">
+<button onclick="unlock()">Unlock</button>
+</div>
+
+<input type="checkbox" id="flip" hidden>
+
+<div class="container">
+<div class="card">
+
+<!-- FRONT -->
+<div class="side front">
+<h1>💖 Happiest Birthday Himu 💖</h1>
+<p>Many many happy returns of the my himuu!! 💖.May god bless you and you achieve heights of successs and may you live a long,happy and healthy life.This a small gift from myside a virtual birthday card.I hope you like it and i have made any such thing for the first time in my entire life so there could be some mistakes so please neglect them.Not only this but i have other surprises for you too like the cake and gifts which i think you might have recieved as i have sent you the link but we were busying in the celebration so no worries and if not till now then you will very soon.Once again many many happy returns of the day himu,now you enjoy your little surprise!! </p>
+<label for="flip" class="flip-btn">Open 💌</label>
+</div>
+
+<!-- BACK -->
+<div class="side back">
+
+<a href="#video" class="link-box">🎬 Video</a>
+<a href="#wishes" class="link-box">💌 Wishes</a>
+<a href="#photos" class="link-box">📸 Photos</a>
+<a href="#songs" class="link-box">🎵 Songs</a>
+
+<!-- VIDEO -->
+<div id="video" class="section">
+<video id="videoPlayer" controls width="100%">
+<source src="video1.mp4" type="video/mp4">
+</video>
+<p style="text-align:center;font-size:12px;">Add music as video-music.mp3</p>
+</div>
+
+<!-- WISHES -->
+<div id="wishes" class="section">
+<p>A very very very happy happier happiestttt birthday my himu❤️.May you achieve heights of success and fulfill all your dreams u told me about and also the one u havent told me and you achieve all the happiness of the world.From the bottom of my heart i just want to say thankyou to you for everything.I just want to say you that just be the person you are and just be happy as always.Also study hard and crack all the exams and you wanted to and once more try for jee who knows(hehehe).Now you enjoy your special day and there are a lot more of special years and your special days to come.Once again happpiestt birthday my himuuu!!</p>
+</div>
+
+<!-- PHOTOS -->
+<div id="photos" class="section">
+<div class="photo-grid">
+<img src="photo1.jpg"><img src="photo2.jpg">
+<img src="photo3.jpg"><img src="photo4.jpg">
+<img src="photo5.jpg"><img src="photo6.jpg">
+<img src="photo7.jpg"><img src="photo8.jpg">
+<img src="photo9.jpg"><img src="photo10.jpg">
+</div>
+</div>
+
+<!-- SONGS -->
+<div id="songs" class="section">
+
+<div class="song-card">
+<img src="img1.jpg">
+<div class="song-title">Song 1</div>
+<audio controls class="music" src="song1.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="img2.jpg">
+<div class="song-title">Song 2</div>
+<audio controls class="music" src="song2.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="img3.jpg">
+<div class="song-title">Song 3</div>
+<audio controls class="music" src="song3.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="img4.jpg">
+<div class="song-title">Song 4</div>
+<audio controls class="music" src="song4.mp3"></audio>
+</div>
+
+<div class="song-card">
+<img src="img5.jpg">
+<div class="song-title">Song 5</div>
+<audio controls class="music" src="song5.mp3"></audio>
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
